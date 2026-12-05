@@ -40,8 +40,7 @@ canonical form.
   `main`, `host` is `main/host`; a flag names another layer
   (`layer=runtime`). The outside reaches `main` and nothing else; the
   mrepo's own requests, a hook's line, are written the same way and are
-  allowed any layer: one pattern (the human, 2026-11-26: "use one
-  path").
+  allowed any layer: one pattern.
 - **No `..`**: a running mrepo sees only forward; outside it is reached
   through a mapping.
 
@@ -49,10 +48,7 @@ canonical form.
 
 Inside, in a request's form, a URI is a chain of parts, kept apart so no boundary is
 parsed again: the layer first, then the local root positions gone
-through, then the URI as written, the last (the
-human, 2026-11-26: "it always starts with the mrepo layer to begin with.
-That is then follow by URI local root positions, ending in a relative
-end URI"): `["main", "host"]`, `["main", "."]`, `["main",
+through, then the URI as written, the last: `["main", "host"]`, `["main", "."]`, `["main",
 "swarms/swarm-1", "."]`, `["runtime", "hooks"]`. Each part a relative
 URI. A request submitted to an mrepo forgets its path outside it:
 forward visibility only. Read as one URI, for a query, its parts are
